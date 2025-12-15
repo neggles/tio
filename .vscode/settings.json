@@ -1,0 +1,12 @@
+{
+    "files.associations": {
+        "meson_options.txt": "meson",
+        "meson.build": "meson",
+        ".clangd": "yaml"
+    },
+    "yaml.schemas": {
+        "https://json.schemastore.org/clangd.json": ".clangd"
+    },
+    "clangd.onConfigChanged": "restart",
+    "clangd.arguments": ["--query-driver=/usr/bin/gcc,/usr/bin/g++"]
+}
