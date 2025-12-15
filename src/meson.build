@@ -31,19 +31,21 @@ tio_sources = [
 ]
 
 
-foreach name: ['lua-5.4', 'lua-5.3', 'lua-5.2', 'lua-5.1', 'lua']
-  lua_dep = dependency(name, version: '>=5.1', required: false)
-  if lua_dep.found()
-    break
-  endif
-endforeach
-if not lua_dep.found()
-  error('Lua could not be found!')
+static_build = get_option('static_build')
+if static_build
+  message('Building static executable using bundled dependencies.')
 endif
 
+# get lua, with fallback to bundled lua
+lua_dep = dependency('lua-5.4', required: true, fallback: 'lua', static: static_build)
+# get glib, with fallback to bundled glib
+glib_dep = dependency('glib-2.0', required: true, fallback: 'glib', static: static_build)
+# get system threading library
+threads_dep = dependency('threads', required: true, static: static_build)
+
 tio_dep = [
-  dependency('threads', required: true),
-  dependency('glib-2.0', required: true),
+  threads_dep,
+  glib_dep,
   lua_dep
 ]
 
